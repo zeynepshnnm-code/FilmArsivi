@@ -1,0 +1,110 @@
+﻿@model Movie
+@{
+    ViewData["Title"] = "Yeni Film Ekle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎬 Yeni Film Ekle</h4>
+            </div>
+            <div class="card-body">
+
+                
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+
+                    
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label"></label>
+                        <input asp-for="Title" class="form-control" placeholder="Örn: The Dark Knight" />
+                        
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                   
+                    <div class="mb-3">
+                        <label asp-for="Genre" class="form-label"></label>
+                        <input asp-for="Genre" class="form-control" placeholder="Örn: Aksiyon, Drama" />
+                        <span asp-validation-for="Genre" class="text-danger small"></span>
+                    </div>
+
+                  
+                    <div class="mb-3">
+                        <label asp-for="Director" class="form-label"></label>
+                        <input asp-for="Director" class="form-control" placeholder="Örn: Christopher Nolan" />
+                        <span asp-validation-for="Director" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Yıl ve Puan yan yana -->
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label asp-for="ReleaseYear" class="form-label"></label>
+                            <input asp-for="ReleaseYear" type="number" class="form-control" placeholder="2024" />
+                            <span asp-validation-for="ReleaseYear" class="text-danger small"></span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label asp-for="Rating" class="form-label"></label>
+                            <input asp-for="Rating" type="number" step="0.1" min="0" max="10" class="form-control" placeholder="8.5" />
+                            <span asp-validation-for="Rating" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                   
+                    <div class="mb-3">
+                        <label asp-for="ImageUpload" class="form-label"></label>
+                        
+                        <input asp-for="ImageUpload" type="file" class="form-control"
+                               accept=".jpg,.jpeg,.png,.webp" />
+                        <span asp-validation-for="ImageUpload" class="text-danger small"></span>
+                        <div class="form-text">İsteğe bağlı. .jpg, .jpeg, .png veya .webp seçin.</div>
+
+                       
+                        <div id="onizleme" class="mt-2 d-none">
+                            <img id="onizlemeResmi" src="#" alt="Önizleme"
+                                 class="img-thumbnail" style="max-height:180px" />
+                        </div>
+                    </div>
+
+                   
+                    <div class="mb-3 form-check">
+                        <input asp-for="IsFavorite" class="form-check-input" type="checkbox" />
+                        <label asp-for="IsFavorite" class="form-check-label">⭐ Favorilere ekle</label>
+                    </div>
+
+                   
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">💾 Kaydet</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        
+        document.getElementById('ImageUpload').addEventListener('change', function () {
+            var dosya = this.files[0];
+            if (dosya) {
+                var okuyucu = new FileReader();
+                okuyucu.onload = function (e) {
+                    document.getElementById('onizlemeResmi').src = e.target.result;
+                    document.getElementById('onizleme').classList.remove('d-none');
+                };
+                okuyucu.readAsDataURL(dosya);
+            }
+        });
+    </script>
+}

@@ -1,0 +1,43 @@
+﻿@model Movie
+@{
+    ViewData["Title"] = "Filmi Sil";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">🗑️ Filmi Sil</h4>
+            </div>
+            <div class="card-body text-center">
+
+                <!-- Afiş varsa göster -->
+                @if (!string.IsNullOrEmpty(Model.PosterImagePath))
+                {
+                    <img src="/images/@Model.PosterImagePath"
+                         alt="@Model.Title"
+                         class="img-thumbnail mb-3"
+                         style="max-height:180px" />
+                }
+
+                <h5 class="fw-bold">@Model.Title</h5>
+                <p class="text-muted">@Model.Genre &bull; @Model.Director &bull; @Model.ReleaseYear</p>
+
+                <div class="alert alert-danger">
+                    ⚠️ Bu film kalıcı olarak silinecek. Emin misiniz?
+                </div>
+
+                <!-- Silme onayı POST ile gönderiliyor -->
+                <form asp-action="Delete" method="post">
+                    @Html.AntiForgeryToken()
+                    <input asp-for="Id" type="hidden" />
+                    <button type="submit" class="btn btn-danger me-2">✅ Evet, Sil</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">❌ İptal</a>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
